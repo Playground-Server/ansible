@@ -1,0 +1,13 @@
+---
+- name: Set hostname
+  ansible.builtin.hostname:
+    name: "{{ bootstrap_hostname }}"
+
+- name: Configure sshd
+  include_tasks: configure_sshd.yaml
+
+- name: Configure user
+  include_tasks: configure_user.yaml
+
+- name: Configure UFW
+  include_tasks: configure_ufw.yaml

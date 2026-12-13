@@ -1,4 +1,6 @@
 ---
-- import_playbook: "playbooks/bootstrap.yaml"
-  vars:
-    hosts: util-01
+# - import_playbook: "playbooks/bootstrap_node.yaml"
+#   vars:
+#     hosts: master-01
+- name: Import kube cluster playbook
+  ansible.builtin.import_playbook: k3s.orchestration.site

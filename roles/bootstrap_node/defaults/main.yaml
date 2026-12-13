@@ -1,0 +1,17 @@
+---
+bootstrap_hostname: "{{ inventory_hostname }}"
+bootstrap_user: "{{ ansible_user }}"
+bootstrap_user_password: "{{ ansible_password }}"
+
+# sshd Configs
+# bootstrap_sshd_port value is from ansible_port
+bootstrap_sshd_port:  !vault |
+          $ANSIBLE_VAULT;1.1;AES256
+          39313464313361326537616235663738333531623661613931643830356262313434386261316532
+          3330343831626266333630626234316436343461303930340a323130393466373535336632326335
+          34373664663737633966656664623166613864646261666435666637613164633364626336326638
+          6465643563363838630a323764343438643033656132653866303834373733386532653438343635
+          3766
+bootstrap_sshd_permit_root_login: "no"
+bootstrap_sshd_x11_forwarding: "no"
+bootstrap_sshd_banner: "/etc/ssh_banner"

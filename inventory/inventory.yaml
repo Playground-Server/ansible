@@ -1,15 +1,29 @@
 ---
-k3s_cluster:
-  children:
-    server:
-      hosts:
-        10.10.10.232:
-    agent:
-      hosts:
-        10.10.10.246:
-        10.10.10.248:
-
-utility:
+all:
   hosts:
-    10.10.10.241:
-    10.10.10.231:
+    master-01:
+      ansible_host: 10.10.10.250
+    worker-01:
+      ansible_host: 10.10.10.249
+    worker-02:
+      ansible_host: 10.10.10.248
+    worker-03:
+      ansible_host: 10.10.10.247
+    worker-04:
+      ansible_host: 10.10.10.246
+  children:
+    k3s_cluster:
+      children:
+        server:
+          hosts:
+            master-01:
+        agent:
+          hosts:
+            worker-01:
+            worker-02:
+            worker-03:
+            worker-04:
+    utility:
+      hosts:
+        worker-01:
+        worker-04:

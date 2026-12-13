@@ -1,0 +1,21 @@
+---
+- name: Apply Kubernetes node labels
+  hosts: "{{ hosts | default(omit) }}"
+  gather_facts: false
+  tasks:
+    - name: Apply labels to the Kubernetes node
+      ansible.builtin.command:
+        argv:
+          - kubectl
+          - --kubeconfig
+          - /etc/rancher/k3s/k3s.yaml
+          - label
+          - node
+          - "{{ inventory_hostname }}"
+          - "{{ item.key }}={{ item.value }}"
+          - --overwrite
+      delegate_to: "{{ groups['server'][0] }}"
+      become: true
+      loop: "{{ kubernetes_node_labels | dict2items }}"
+      register: label_result
+      changed_when: "'not labeled' not in label_result.stdout"

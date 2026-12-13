@@ -1,0 +1,13 @@
+---
+- name: Remove the user
+  hosts: "{{ hosts | default(omit) }}"
+  serial: "{{ application_serial | default(2) }}"
+  become: yes
+  vars:
+    username: johnd
+  tasks:
+    - name: Remove the user
+      ansible.builtin.user:
+        name: "{{ username }}"
+        state: absent
+        remove: yes

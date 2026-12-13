@@ -1,21 +1,25 @@
 ---
 - name: Bootstrap Node
   hosts: "{{ hosts | default(omit) }}"
-  serial: "{{ application_serial | default(1) }}"
+  serial: "{{ application_serial | default(2) }}"
   become: yes
   tasks:
-    - name: Configure SSHD
-      include_role:
-        name: sshd
+    - name: Check if port 22 is open on ansible_host
+      ansible.builtin.wait_for:
+        host: "{{ ansible_host }}"
+        port: 22
+        timeout: 3
+        search_regex: OpenSSH
+      delegate_to: localhost
+      become: false
+      register: check_ssh_port
+      ignore_errors: true
 
-    - name: Set a hostname
-      hostname:
-        name: "{{ hostname }}"
-    
-    - name: Configure Netplan
-      include_role:
-        name: netplan
+    - name: Use port 22 if it is open
+      ansible.builtin.set_fact:
+        ansible_port: 22
+      when: check_ssh_port is succeeded
 
-    - name: Add DNS to mikrotik
+    - name: Bootstrap the node
       include_role:
-        name: routeros
+        name: bootstrap_node
