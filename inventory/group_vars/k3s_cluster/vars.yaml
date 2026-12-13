@@ -25,5 +25,5 @@ api_port: 6443
 k3s_server_config_mode: "0644"
 server_config_yaml:  |
   disable:
-   - traefik
-   - gateway-api-crd
+  - traefik
+  - gateway-api-crd
