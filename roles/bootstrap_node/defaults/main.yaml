@@ -15,3 +15,15 @@ bootstrap_sshd_port:  !vault |
 bootstrap_sshd_permit_root_login: "no"
 bootstrap_sshd_x11_forwarding: "no"
 bootstrap_sshd_banner: "/etc/ssh_banner"
+
+# For looping purposes
+bootstrap_ufw_allow_rules:
+  - port: "{{ bootstrap_sshd_port }}"
+    proto: tcp
+  # MetalLB Port
+  - port: "7946"
+    proto: tcp
+    src: "10.10.10.0/24"
+  - port: "7946"
+    proto: udp
+    src: "10.10.10.0/24"

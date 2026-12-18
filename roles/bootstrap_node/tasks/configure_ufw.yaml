@@ -5,11 +5,13 @@
     state: present
     update_cache: true
 
-- name: Allow port {{ bootstrap_sshd_port }} for SSH
+- name: Allow incoming ports
   community.general.ufw:
     rule: allow
-    port: "{{ bootstrap_sshd_port }}"
-    proto: tcp
+    port: "{{ item.port }}"
+    proto: "{{ item.proto }}"
+    src: "{{ item.src | default('any') }}"
+  loop: "{{ bootstrap_ufw_allow_rules }}"
 
 - name: Default deny incoming
   community.general.ufw:
