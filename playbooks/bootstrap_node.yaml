@@ -2,7 +2,7 @@
 - name: Bootstrap Node
   hosts: "{{ hosts | default(omit) }}"
   serial: "{{ application_serial | default(2) }}"
-  become: yes
+  become: true
   tasks:
     - name: Check if port 22 is open on ansible_host
       ansible.builtin.wait_for:

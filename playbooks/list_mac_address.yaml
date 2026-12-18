@@ -1,7 +1,7 @@
 - name: Get MAC address
   hosts: "{{ hosts | default(omit) }}"
   gather_facts: yes
-  become: yes
+  become: true
   tasks:
     - name: Display MAC address
       debug:
