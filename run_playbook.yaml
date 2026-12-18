@@ -1,5 +1,5 @@
 ---
-- import_playbook: "playbooks/bootstrap_node.yaml"
+- import_playbook: "playbooks/label_k8s_nodes.yaml"
   vars:
     hosts: all
 # - name: Import kube cluster playbook

@@ -27,3 +27,6 @@ all:
       hosts:
         worker-01:
         worker-04:
+    storage:
+      hosts:
+        worker-04:

@@ -2,6 +2,10 @@
 - name: Apply Kubernetes node labels
   hosts: "{{ hosts | default(omit) }}"
   gather_facts: false
+  vars:
+    # Merge every kubernetes_node_labels_<group> variable the node inherits from its groups
+    node_label_vars: "{{ query('ansible.builtin.varnames', '^kubernetes_node_labels_') }}"
+    node_labels: "{{ {} | combine(query('ansible.builtin.vars', *node_label_vars)) }}"
   tasks:
     - name: Apply labels to the Kubernetes node
       ansible.builtin.command:
@@ -16,6 +20,6 @@
           - --overwrite
       delegate_to: "{{ groups['server'][0] }}"
       become: true
-      loop: "{{ kubernetes_node_labels | dict2items }}"
+      loop: "{{ node_labels | dict2items }}"
       register: label_result
       changed_when: "'not labeled' not in label_result.stdout"
