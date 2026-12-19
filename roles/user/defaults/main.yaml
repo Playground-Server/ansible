@@ -1,0 +1,3 @@
+---
+bootstrap_user: "{{ ansible_user }}"
+bootstrap_user_password: "{{ ansible_password }}"

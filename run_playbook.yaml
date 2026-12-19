@@ -1,6 +1,6 @@
 ---
-- import_playbook: "playbooks/label_k8s_node.yaml"
+- import_playbook: "playbooks/bootstrap_node.yaml"
   vars:
-    hosts: storage
+    hosts: worker-02
 # - name: Import kube cluster playbook
 #   ansible.builtin.import_playbook: k3s.orchestration.site

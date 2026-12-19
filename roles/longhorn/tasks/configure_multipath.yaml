@@ -17,10 +17,7 @@
         mode: "0755"
 
     - name: Add the Longhorn blacklist
-      ansible.builtin.copy:
+      ansible.builtin.template:
+        src: multipath.conf.j2
         dest: /etc/multipath/conf.d/longhorn.conf
-        content: |
-          blacklist {
-              devnode "^sd[a-z0-9]+"
-          }
         mode: "0644"

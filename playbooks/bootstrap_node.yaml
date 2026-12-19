@@ -20,6 +20,22 @@
         ansible_port: 22
       when: check_ssh_port is succeeded
 
-    - name: Bootstrap the node
+    - name: Set hostname
+      ansible.builtin.hostname:
+        name: "{{ bootstrap_hostname | default(inventory_hostname) }}"
+
+    - name: Configure sshd
       include_role:
-        name: bootstrap_node
+        name: sshd
+
+    - name: Configure user
+      include_role:
+        name: user
+
+    - name: Configure UFW
+      include_role:
+        name: ufw
+
+    - name: Bootstrap Longhorn requirements
+      include_role:
+        name: longhorn

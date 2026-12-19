@@ -1,0 +1,11 @@
+---
+bootstrap_ufw_allow_rules:
+  - port: "{{ bootstrap_sshd_port }}"
+    proto: tcp
+  # MetalLB Port
+  - port: "7946"
+    proto: tcp
+    src: "10.10.10.0/24"
+  - port: "7946"
+    proto: udp
+    src: "10.10.10.0/24"

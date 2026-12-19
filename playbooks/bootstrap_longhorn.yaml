@@ -1,10 +1,10 @@
 ---
 - name: Bootstrap Longhorn
-  hosts: "{{ hosts | default(storage) }}"
+  hosts: "{{ hosts | default('storage') }}"
   serial: "{{ application_serial | default(2) }}"
   gather_facts: true
   become: true
   tasks:
     - name: Bootstrap Longhorn requirements
       include_role:
-        name: bootstrap_longhorn
+        name: longhorn

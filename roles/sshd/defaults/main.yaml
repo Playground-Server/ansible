@@ -1,0 +1,5 @@
+---
+# bootstrap_sshd_port is set in inventory/group_vars/all
+bootstrap_sshd_permit_root_login: "no"
+bootstrap_sshd_x11_forwarding: "no"
+bootstrap_sshd_banner: "/etc/ssh_banner"
