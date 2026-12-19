@@ -1,0 +1,4 @@
+---
+# The data disk must already be mounted here and listed in fstab
+bootstrap_longhorn_data_mount: /opt/data
+bootstrap_longhorn_path: "{{ bootstrap_longhorn_data_mount }}/longhorn"

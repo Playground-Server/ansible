@@ -1,0 +1,26 @@
+---
+- name: Check if multipathd is installed
+  ansible.builtin.stat:
+    path: /usr/sbin/multipathd
+  register: multipathd
+
+# Otherwise multipathd can claim Longhorn volumes and block mounting.
+# https://longhorn.io/kb/troubleshooting-volume-with-multipath/
+- name: Configure multipathd to ignore sd devices
+  when: multipathd.stat.exists
+  notify: Restart multipathd
+  block:
+    - name: Create the multipath config directory
+      ansible.builtin.file:
+        path: /etc/multipath/conf.d
+        state: directory
+        mode: "0755"
+
+    - name: Add the Longhorn blacklist
+      ansible.builtin.copy:
+        dest: /etc/multipath/conf.d/longhorn.conf
+        content: |
+          blacklist {
+              devnode "^sd[a-z0-9]+"
+          }
+        mode: "0644"

@@ -1,0 +1,25 @@
+---
+- name: Install packages
+  ansible.builtin.apt:
+    name:
+      - open-iscsi
+      - nfs-common
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Load iscsi_tcp on boot
+  ansible.builtin.copy:
+    dest: /etc/modules-load.d/longhorn.conf
+    content: "iscsi_tcp\n"
+    mode: "0644"
+
+- name: Load iscsi_tcp now
+  ansible.builtin.command: modprobe iscsi_tcp
+  changed_when: false
+
+- name: Enable and start iscsid
+  ansible.builtin.systemd_service:
+    name: iscsid
+    enabled: true
+    state: started

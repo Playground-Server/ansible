@@ -1,0 +1,16 @@
+---
+# This role never formats or mounts a disk
+- name: Check that the data disk is mounted as ext4 or XFS
+  ansible.builtin.assert:
+    that:
+      - data_fs | length > 0
+      - data_fs[0].fstype in ['ext4', 'xfs']
+    fail_msg: "{{ bootstrap_longhorn_data_mount }} must be a mounted ext4 or XFS disk"
+  vars:
+    data_fs: "{{ ansible_facts['mounts'] | selectattr('mount', 'equalto', bootstrap_longhorn_data_mount) | list }}"
+
+- name: Check that the mount is in fstab, so it survives a reboot
+  ansible.builtin.command:
+    argv: [findmnt, --fstab, --mountpoint, "{{ bootstrap_longhorn_data_mount }}"]
+  changed_when: false
+  check_mode: false

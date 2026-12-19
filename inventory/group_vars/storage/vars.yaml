@@ -1,3 +1,4 @@
 ---
 kubernetes_node_labels_storage:
   node-role.kubernetes.io/storage: "true"
+  node.longhorn.io/create-default-disk: "true"

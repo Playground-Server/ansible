@@ -1,0 +1,18 @@
+---
+# Checks come first, so nothing changes on a node without the data disk
+- name: Check data disk
+  include_tasks: check_data_disk.yaml
+
+- name: Configure iSCSI
+  include_tasks: configure_iscsi.yaml
+
+- name: Configure multipath
+  include_tasks: configure_multipath.yaml
+
+- name: Create the Longhorn data directory
+  ansible.builtin.file:
+    path: "{{ bootstrap_longhorn_path }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
