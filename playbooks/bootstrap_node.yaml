@@ -35,7 +35,3 @@
     - name: Configure UFW
       include_role:
         name: ufw
-
-    - name: Bootstrap Longhorn requirements
-      include_role:
-        name: longhorn

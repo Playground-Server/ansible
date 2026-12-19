@@ -1,4 +1,12 @@
 ---
+# ansible.cfg sets gathering = explicit, so the play may not have gathered facts
+- name: Gather mount facts
+  ansible.builtin.setup:
+    gather_subset:
+      - "!all"
+      - "!min"
+      - mounts
+
 # This role never formats or mounts a disk
 - name: Check that the data disk is mounted as ext4 or XFS
   ansible.builtin.assert:

@@ -9,3 +9,10 @@ bootstrap_ufw_allow_rules:
   - port: "7946"
     proto: udp
     src: "10.10.10.0/24"
+  # node-exporter Port
+  - port: "9100"
+    proto: tcp
+    src: "10.10.10.0/24"
+  - port: "9100"
+    proto: tcp
+    src: "10.42.0.0/16"
