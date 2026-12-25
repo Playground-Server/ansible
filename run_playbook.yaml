@@ -1,8 +1,8 @@
 ---
 # For running regular playbooks
-- import_playbook: "playbooks/bootstrap_node.yaml"
+- import_playbook: "playbooks/bootstrap_longhorn.yaml"
   vars:
-    hosts: all
+    hosts: worker-01
 
 # Bootstraping k3s
 # - name: Import kube cluster playbook

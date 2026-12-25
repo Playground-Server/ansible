@@ -25,7 +25,7 @@ all:
             worker-04:
     utility:
       hosts:
-        worker-01:
+        worker-02:
         worker-04:
     storage:
       hosts:
